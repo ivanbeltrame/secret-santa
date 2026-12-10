@@ -1,14 +1,284 @@
 ---
+import Layout from "@/layouts/Layout.astro";
 ---
 
-<!DOCTYPE html>
-<html lang="it">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Astro</title>
-</head>
-<body>
-	<h1>Astro</h1>
-</body>
-</html>
+<Layout title="Secret Santa">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <section id="setup-view">
+            <h1 class="h3 fw-bold text-center mb-2">Secret Santa</h1>
+            <p class="text-muted text-center mb-4">
+              Aggiugi tutti i partecipanti e poi passa il telefono per rivelare
+			  le coppie.
+            </p>
+
+            <form id="add-form" class="input-group mb-2" autocomplete="off">
+              <input
+                id="name-input"
+                type="text"
+                class="form-control form-control-lg"
+                placeholder="Inserisci un nome..."
+                aria-label="Nome persona"
+                required
+              />
+              <button class="btn btn-primary px-4" type="submit">
+                Aggiungi
+              </button>
+            </form>
+
+            <p id="error-msg" class="text-danger small mb-3 d-none"></p>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+              <span class="fw-semibold">Persone</span>
+              <span id="count-badge" class="badge text-bg-secondary">
+                0
+              </span>
+            </div>
+
+            <ul id="participants-list" class="list-group mb-4"></ul>
+
+            <button
+              id="start-btn"
+              type="button"
+              class="btn btn-success btn-lg w-100"
+              disabled
+            >
+              Aggiungi almeno 3 persone per iniziare
+            </button>
+          </section>
+
+          <section id="pass-view" class="text-center d-none">
+            <span
+              id="progress-badge"
+              class="badge text-bg-light border mb-3"
+            ></span>
+            <p class="text-muted mb-1">Passa il telefono a</p>
+            <h2 id="pass-to-name" class="display-5 fw-bold my-3"></h2>
+            <p class="small text-muted mb-4">
+              Assicurati che nessuno stia guardando lo schermo
+            </p>
+            <button
+              id="reveal-btn"
+              type="button"
+              class="btn btn-primary btn-lg w-100"
+            >
+              Mostra la mia persona
+            </button>
+          </section>
+
+          <section id="reveal-view" class="text-center d-none">
+            <p class="text-muted mb-2">
+              <strong id="giver-name"></strong>, la tua persona è:
+            </p>
+            <div class="alert alert-warning py-4 my-4">
+              <h2 id="receiver-name" class="display-5 fw-bold mb-0"></h2>
+            </div>
+            <button
+              id="next-btn"
+              type="button"
+              class="btn btn-dark btn-lg w-100"
+            ></button>
+          </section>
+
+          <section id="done-view" class="text-center d-none">
+            <h2 class="h3 fw-bold mb-2">Tutte le coppie rivelate!</h2>
+            <p class="text-muted mb-4">
+              Ognuno ha visto il proprio Secret Santa!
+            </p>
+            <button
+              id="reset-btn"
+              type="button"
+              class="btn btn-outline-secondary"
+            >
+              Inizia nuova pesca
+            </button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    interface Pair {
+      giver: string;
+      receiver: string;
+    }
+
+    const participants: string[] = [];
+    let pairs: Pair[] = [];
+    let currentIndex = 0;
+
+    // Views
+    const setupView = document.getElementById("setup-view")!;
+    const passView = document.getElementById("pass-view")!;
+    const revealView = document.getElementById("reveal-view")!;
+    const doneView = document.getElementById("done-view")!;
+
+    // Setup elements
+    const addForm = document.getElementById("add-form") as HTMLFormElement;
+    const nameInput = document.getElementById("name-input") as HTMLInputElement;
+    const errorMsg = document.getElementById("error-msg")!;
+    const countBadge = document.getElementById("count-badge")!;
+    const participantsList = document.getElementById("participants-list")!;
+    const startBtn = document.getElementById("start-btn") as HTMLButtonElement;
+
+    // Pass / Reveal / Done elements
+    const progressBadge = document.getElementById("progress-badge")!;
+    const passToName = document.getElementById("pass-to-name")!;
+    const revealBtn = document.getElementById(
+      "reveal-btn",
+    ) as HTMLButtonElement;
+    const giverName = document.getElementById("giver-name")!;
+    const receiverName = document.getElementById("receiver-name")!;
+    const nextBtn = document.getElementById("next-btn") as HTMLButtonElement;
+    const resetBtn = document.getElementById("reset-btn") as HTMLButtonElement;
+
+    function showOnly(view: HTMLElement) {
+      [setupView, passView, revealView, doneView].forEach((el) =>
+        el.classList.add("d-none"),
+      );
+      view.classList.remove("d-none");
+    }
+
+    function showError(message: string) {
+      errorMsg.textContent = message;
+      errorMsg.classList.remove("d-none");
+    }
+
+    function clearError() {
+      errorMsg.textContent = "";
+      errorMsg.classList.add("d-none");
+    }
+
+    function renderParticipants() {
+      participantsList.innerHTML = "";
+      countBadge.textContent = String(participants.length);
+
+      participants.forEach((name, index) => {
+        const li = document.createElement("li");
+        li.className =
+          "list-group-item d-flex justify-content-between align-items-center";
+
+        const span = document.createElement("span");
+        span.textContent = name;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn btn-sm btn-outline-danger";
+        removeBtn.textContent = "Rimuovi";
+        removeBtn.addEventListener("click", () => {
+          participants.splice(index, 1);
+          clearError();
+          renderParticipants();
+        });
+
+        li.append(span, removeBtn);
+        participantsList.appendChild(li);
+      });
+
+      if (participants.length >= 3) {
+        startBtn.disabled = false;
+        startBtn.textContent = `Inizia pesca (${participants.length} persone)`;
+      } else {
+        startBtn.disabled = true;
+        const remaining = 3 - participants.length;
+        startBtn.textContent = `Aggiungi ${remaining} ${remaining === 1 ? "altra" : "altre"} ${remaining === 1 ? "persona" : "persone"} per iniziare`;
+      }
+    }
+
+    function shuffle<T>(items: T[]): T[] {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generatePairs(names: string[]): Pair[] {
+      let receivers: string[];
+
+      do {
+        receivers = shuffle(names);
+      } while (receivers.some((receiver, i) => receiver === names[i]));
+
+      const assigned: Pair[] = names.map((giver, i) => ({
+        giver,
+        receiver: receivers[i],
+      }));
+
+      return shuffle(assigned);
+    }
+
+    function showPassScreen() {
+      const current = pairs[currentIndex];
+      progressBadge.textContent = `Persona ${currentIndex + 1} di ${pairs.length}`;
+      passToName.textContent = current.giver;
+      revealBtn.textContent = `Sono ${current.giver} — Mostra la mia persona`;
+      showOnly(passView);
+    }
+
+    function showRevealScreen() {
+      const current = pairs[currentIndex];
+      giverName.textContent = current.giver;
+      receiverName.textContent = current.receiver;
+
+      if (currentIndex < pairs.length - 1) {
+        const nextPerson = pairs[currentIndex + 1].giver;
+        nextBtn.textContent = `Nascondi e passa a ${nextPerson}`;
+      } else {
+        nextBtn.textContent = "Nascondi e finisci";
+      }
+
+      showOnly(revealView);
+    }
+
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const trimmed = nameInput.value.trim();
+      if (!trimmed) return;
+
+      const duplicate = participants.some(
+        (p) => p.toLowerCase() === trimmed.toLowerCase(),
+      );
+      if (duplicate) {
+        showError(`"${trimmed}" è già nella lista.`);
+        return;
+      }
+
+      clearError();
+      participants.push(trimmed);
+      nameInput.value = "";
+      nameInput.focus();
+      renderParticipants();
+    });
+
+    startBtn.addEventListener("click", () => {
+      if (participants.length < 3) return;
+      pairs = generatePairs(participants);
+      currentIndex = 0;
+      showPassScreen();
+    });
+
+    revealBtn.addEventListener("click", () => {
+      showRevealScreen();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex += 1;
+      if (currentIndex < pairs.length) {
+        showPassScreen();
+      } else {
+        showOnly(doneView);
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      pairs = [];
+      currentIndex = 0;
+      showOnly(setupView);
+    });
+  </script>
+</Layout>
