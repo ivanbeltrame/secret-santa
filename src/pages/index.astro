@@ -10,20 +10,20 @@ import Layout from "@/layouts/Layout.astro";
           <section id="setup-view">
             <h1 class="h3 fw-bold text-center mb-2">Secret Santa</h1>
             <p class="text-muted text-center mb-4">
-              Aggiugi tutti i partecipanti e poi passa il telefono per rivelare
-			  le coppie.
+              Aggiungi tutti i partecipanti e poi passa il telefono per rivelare
+              le coppie.
             </p>
 
             <form id="add-form" class="input-group mb-2" autocomplete="off">
               <input
                 id="name-input"
                 type="text"
-                class="form-control form-control-lg"
+                class="form-control"
                 placeholder="Inserisci un nome..."
-                aria-label="Nome persona"
+                aria-label="Nome partecipante"
                 required
               />
-              <button class="btn btn-primary px-4" type="submit">
+              <button class="btn btn-primary px-3" type="submit">
                 Aggiungi
               </button>
             </form>
@@ -42,7 +42,7 @@ import Layout from "@/layouts/Layout.astro";
             <button
               id="start-btn"
               type="button"
-              class="btn btn-success btn-lg w-100"
+              class="btn btn-success btn w-100"
               disabled
             >
               Aggiungi almeno 3 persone per iniziare
@@ -216,7 +216,7 @@ import Layout from "@/layouts/Layout.astro";
       const current = pairs[currentIndex];
       progressBadge.textContent = `Persona ${currentIndex + 1} di ${pairs.length}`;
       passToName.textContent = current.giver;
-      revealBtn.textContent = `Sono ${current.giver} — Mostra la mia persona`;
+      revealBtn.textContent = `Sono ${current.giver}, mostra la mia persona`;
       showOnly(passView);
     }
 
@@ -227,7 +227,8 @@ import Layout from "@/layouts/Layout.astro";
 
       if (currentIndex < pairs.length - 1) {
         const nextPerson = pairs[currentIndex + 1].giver;
-        nextBtn.textContent = `Nascondi e passa a ${nextPerson}`;
+        // nextBtn.textContent = `Nascondi e passa a ${nextPerson}`;
+        nextBtn.textContent = `Nascondi`;
       } else {
         nextBtn.textContent = "Nascondi e finisci";
       }
