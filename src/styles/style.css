@@ -1,0 +1,30 @@
+.santa-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 7.5vw, 2.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.08em;
+  background: linear-gradient(135deg, #7b1e5a 0%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.santa-subtitle {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 7.5vw, 2.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.08em;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+body {
+  background-color: #f4d6d6;
+}

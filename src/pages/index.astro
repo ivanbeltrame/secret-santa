@@ -2,39 +2,10 @@
 import Layout from "@/layouts/Layout.astro";
 ---
 
-<Layout title="Secret Santa">
-  <style>
-    .santa-title {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 800;
-      font-size: clamp(2.25rem, 7.5vw, 2.85rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      padding-bottom: 0.08em;
-      background: linear-gradient(135deg, #7b1e5a 0%, #dc2626 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .santa-subtitle {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 800;
-      font-size: clamp(2.25rem, 7.5vw, 2.85rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      padding-bottom: 0.08em;
-      background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .font-display {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    body {
-      background-color: #f4d6d6;
-    }
-  </style>
+<Layout
+  title="Secret Santa"
+  description="Aggiungi tutti i partecipanti e poi passa il telefono per rivelare le coppie."
+>
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-6">
       <div class="card shadow-sm border-0" style="background-color: #FDFBF7;">
@@ -237,7 +208,7 @@ import Layout from "@/layouts/Layout.astro";
       } else {
         startBtn.disabled = true;
         const remaining = 3 - participants.length;
-        startBtn.textContent = `Aggiungi ${remaining} ${remaining === 1 ? "altra" : "altre"} ${remaining === 1 ? "persona" : "persone"} per iniziare`;
+        startBtn.textContent = `Aggiungi ${remaining === 1 ? `un'altra` : `altre ${remaining}`} ${remaining === 1 ? "persona" : "persone"} per iniziare`;
       }
     }
 

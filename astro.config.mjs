@@ -14,7 +14,6 @@ export default defineConfig({
   integrations: [
     AstroPWAIntegration({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.png", "pwa-192x192.png", "pwa-512x512.png"],
       manifest: {
         name: "Secret Santa",
         short_name: "Secret Santa",
@@ -25,6 +24,7 @@ export default defineConfig({
         lang: "it",
         scope: "/",
         id: ".",
+        start_url: "/",
         orientation: "any",
         dir: "ltr",
         categories: ["utilities", "games"],
@@ -47,24 +47,9 @@ export default defineConfig({
         ],
       },
       generateSW: {
-        globPatterns: ["**/*.{js,css,ico,png,svg,webmanifest}"],
-
-        runtimeCaching: [
-          {
-            urlPattern: ({ request }) => request.mode === "navigate",
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "pages",
-              plugins: [
-                {
-                  cacheWillUpdate: async ({ response }) => {
-                    return response.status === 200 ? response : null;
-                  },
-                },
-              ],
-            },
-          },
-        ],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
+        globIgnores: ["**/404.html"],
+        navigateFallback: null,
       },
     }),
   ],
