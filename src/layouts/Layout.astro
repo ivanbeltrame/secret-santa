@@ -18,6 +18,13 @@ const { title } = Astro.props;
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&display=swap"
+    />
   </head>
   <body>
     <main class="container py-4">
