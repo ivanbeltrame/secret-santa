@@ -53,7 +53,24 @@ export default defineConfig({
         ],
       },
       generateSW: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
+        globPatterns: ["**/*.{js,css,ico,png,svg,webmanifest}"],
+
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "pages",
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    return response.status === 200 ? response : null;
+                  },
+                },
+              ],
+            },
+          },
+        ],
       },
     }),
   ],
