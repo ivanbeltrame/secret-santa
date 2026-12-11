@@ -15,14 +15,34 @@ import Layout from "@/layouts/Layout.astro";
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .santa-subtitle {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(2.25rem, 7.5vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      padding-bottom: 0.08em;
+      background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .font-display {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
   </style>
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-6">
       <div class="card shadow-sm border-0">
         <div class="card-body p-4 p-md-5">
+          <h1 class="santa-title text-center mb-1">Secret Santa</h1>
+          <!-- <h2 id="subtitle" class="santa-subtitle text-center mb-4 fs-3 d-none"></h2> -->
+          <h2 id="subtitle" class="santa-subtitle text-center mb-4 fs-3">
+            Campus San Paolo
+          </h2>
+
           <section id="setup-view">
-            <!-- <h1 class="h3 fw-bold text-center mb-2">Secret Santa</h1> -->
-            <h1 class="santa-title text-center mb-2">Secret Santa</h1>
             <p class="text-muted text-center mb-4">
               Aggiungi tutti i partecipanti e poi passa il telefono per rivelare
               le coppie.
@@ -69,7 +89,7 @@ import Layout from "@/layouts/Layout.astro";
               class="badge text-bg-light border mb-3"
             ></span>
             <p class="text-muted mb-1">Passa il telefono a</p>
-            <h2 id="pass-to-name" class="display-5 fw-bold my-3"></h2>
+            <h2 id="pass-to-name" class="font-display display-5 fw-bold my-3"></h2>
             <p class="small text-muted mb-4">
               Assicurati che nessuno stia guardando lo schermo
             </p>
@@ -87,7 +107,7 @@ import Layout from "@/layouts/Layout.astro";
               <strong id="giver-name"></strong>, la tua persona è:
             </p>
             <div class="alert alert-warning py-4 my-4">
-              <h2 id="receiver-name" class="display-5 fw-bold mb-0"></h2>
+              <h2 id="receiver-name" class="font-display display-5 fw-bold mb-0"></h2>
             </div>
             <button
               id="next-btn"
@@ -97,7 +117,7 @@ import Layout from "@/layouts/Layout.astro";
           </section>
 
           <section id="done-view" class="text-center d-none">
-            <h2 class="h3 fw-bold mb-2">Tutte le coppie rivelate!</h2>
+            <h2 class="font-display h3 fw-bold mb-2">Tutte le coppie sono state rivelate!</h2>
             <p class="text-muted mb-4">
               Ognuno ha visto il proprio Secret Santa!
             </p>
@@ -106,7 +126,7 @@ import Layout from "@/layouts/Layout.astro";
               type="button"
               class="btn btn-outline-secondary"
             >
-              Inizia nuova pesca
+              Inizia nuovo sorteggio
             </button>
           </section>
         </div>
@@ -115,6 +135,14 @@ import Layout from "@/layouts/Layout.astro";
   </div>
 
   <script>
+    // const params = new URLSearchParams(window.location.search);
+    // const subtitle = document.getElementById("subtitle");
+    // if (params.has("subtitle")) {
+    //   const groupValue = params.get("subtitle"); // string | null
+    //   subtitle.textContent = groupValue;
+    //   subtitle.classList.remove("d-none");
+    // }
+
     interface Pair {
       giver: string;
       receiver: string;
@@ -194,7 +222,7 @@ import Layout from "@/layouts/Layout.astro";
 
       if (participants.length >= 3) {
         startBtn.disabled = false;
-        startBtn.textContent = `Inizia pesca (${participants.length} persone)`;
+        startBtn.textContent = `Inizia sorteggio (${participants.length} persone)`;
       } else {
         startBtn.disabled = true;
         const remaining = 3 - participants.length;
