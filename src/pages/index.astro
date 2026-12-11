@@ -31,10 +31,13 @@ import Layout from "@/layouts/Layout.astro";
       font-weight: 800;
       letter-spacing: -0.02em;
     }
+    body {
+      background-color: #f4d6d6;
+    }
   </style>
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-6">
-      <div class="card shadow-sm border-0">
+      <div class="card shadow-sm border-0" style="background-color: #FDFBF7;">
         <div class="card-body p-4 p-md-5">
           <h1 class="santa-title text-center mb-1">Secret Santa</h1>
           <!-- <h2 id="subtitle" class="santa-subtitle text-center mb-4 fs-3 d-none"></h2> -->
@@ -89,7 +92,10 @@ import Layout from "@/layouts/Layout.astro";
               class="badge text-bg-light border mb-3"
             ></span>
             <p class="text-muted mb-1">Passa il telefono a</p>
-            <h2 id="pass-to-name" class="font-display display-5 fw-bold my-3"></h2>
+            <h2
+              id="pass-to-name"
+              class="font-display display-5 fw-bold my-3"
+            ></h2>
             <p class="small text-muted mb-4">
               Assicurati che nessuno stia guardando lo schermo
             </p>
@@ -107,7 +113,10 @@ import Layout from "@/layouts/Layout.astro";
               <strong id="giver-name"></strong>, la tua persona è:
             </p>
             <div class="alert alert-warning py-4 my-4">
-              <h2 id="receiver-name" class="font-display display-5 fw-bold mb-0"></h2>
+              <h2
+                id="receiver-name"
+                class="font-display display-5 fw-bold mb-0"
+              ></h2>
             </div>
             <button
               id="next-btn"
@@ -117,7 +126,9 @@ import Layout from "@/layouts/Layout.astro";
           </section>
 
           <section id="done-view" class="text-center d-none">
-            <h2 class="font-display h3 fw-bold mb-2">Tutte le coppie sono state rivelate!</h2>
+            <h2 class="font-display h3 fw-bold mb-2">
+              Tutte le coppie sono state rivelate!
+            </h2>
             <p class="text-muted mb-4">
               Ognuno ha visto il proprio Secret Santa!
             </p>

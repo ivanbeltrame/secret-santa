@@ -20,7 +20,7 @@ export default defineConfig({
         short_name: "Secret Santa",
         description: "Passa il telefono per scoprire il tuo Secret Santa",
         theme_color: "#ffffff",
-        background_color: "#ffffff",
+        background_color: "#F4D6D6",
         display: "standalone",
         lang: "it",
         scope: "/",
