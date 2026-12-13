@@ -11,10 +11,7 @@ import Layout from "@/layouts/Layout.astro";
       <div class="card shadow-sm border-0" style="background-color: #FDFBF7;">
         <div class="card-body p-4 p-md-5">
           <h1 class="santa-title text-center mb-1">Secret Santa</h1>
-          <!-- <h2 id="subtitle" class="santa-subtitle text-center mb-4 fs-3 d-none"></h2> -->
-          <h2 id="subtitle" class="santa-subtitle text-center mb-4 fs-3">
-            Campus San Paolo
-          </h2>
+          <h2 id="subtitle" class="santa-subtitle text-center mb-4 fs-3 d-none"></h2>
 
           <section id="setup-view">
             <p class="text-muted text-center mb-4">
@@ -117,13 +114,13 @@ import Layout from "@/layouts/Layout.astro";
   </div>
 
   <script>
-    // const params = new URLSearchParams(window.location.search);
-    // const subtitle = document.getElementById("subtitle");
-    // if (params.has("subtitle")) {
-    //   const groupValue = params.get("subtitle"); // string | null
-    //   subtitle.textContent = groupValue;
-    //   subtitle.classList.remove("d-none");
-    // }
+    const params = new URLSearchParams(window.location.search);
+    const subtitle = document.getElementById("subtitle");
+    if (params.has("subtitle")) {
+      const groupValue = params.get("subtitle"); // string | null
+      subtitle.textContent = groupValue;
+      subtitle.classList.remove("d-none");
+    }
 
     interface Pair {
       giver: string;
